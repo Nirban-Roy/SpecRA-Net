@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecRA-Net</title>
+<meta name="description" content="Polyp segmentation network with spectral gates, tested on datasets it has never seen.">
+<style>
+:root{color-scheme:light;--bg:#f4f8f3;--card:#fff;--ink:#14241a;--soft:#4f6356;--line:#d3e3d6;--deep:#14532d;--acc:#d9730d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.15;font-weight:600}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:10px;color:var(--deep)}
+h3{font-size:1.15rem;margin:26px 0 10px;color:var(--deep)}
+img{max-width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--deep)}
+nav div{max-width:980px;margin:auto;display:flex;gap:4px;padding:10px 16px;overflow-x:auto}
+nav a{color:#dcefe0;text-decoration:none;font-size:.9rem;font-weight:600;padding:4px 14px;border-radius:20px;white-space:nowrap}
+nav a:hover{background:var(--acc);color:#fff}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+header{background:linear-gradient(120deg,#0b2e1d,#14532d 55%,#2f855a);color:#fff;padding:clamp(40px,8vw,76px) 0}
+header h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+header p{max-width:56ch;margin:14px 0 24px;color:#e6f4e9;font-size:1.05rem}
+.eyebrow{color:var(--acc);font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+header .eyebrow{color:#ffc477}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:30px;padding:11px 22px;font-weight:700;font-size:.95rem;text-decoration:none;margin:0 8px 8px 0}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffffa0}
+section{padding:clamp(36px,6vw,56px) 0 0}
+.lead{color:var(--soft);max-width:68ch;margin-bottom:18px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--deep);border-radius:14px;padding:18px}
+.card p{font-size:.93rem;color:var(--soft);margin-top:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:var(--deep)}
+details[open]>summary{margin-bottom:10px}
+details p{margin-bottom:8px}
+figure{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+figcaption{font-size:.86rem;color:var(--soft);margin-top:8px}
+.scroll{overflow-x:auto}
+.wide{min-width:760px}
+table{width:100%;border-collapse:collapse;font-size:.85rem;background:#fff}
+th,td{text-align:left;padding:5px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--deep)}
+tr.me td{background:#fdf0e0;font-weight:700}
+.bar{display:grid;grid-template-columns:128px 1fr 48px;align-items:center;gap:8px;font-size:.86rem;margin:4px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:#7fae8d}
+.bar.me i{background:var(--acc)}
+.bar.me span,.bar.me b{color:var(--acc);font-weight:800}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font:600 .86rem system-ui,sans-serif;color:var(--deep)}
+.tabs button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.pane{display:none}.pane.on{display:block}
+ol{padding-left:22px}ol li{margin:6px 0}
+code{background:#e8f1ea;border-radius:5px;padding:1px 6px;font-size:.85em;overflow-wrap:anywhere}
+.ui{display:inline-block;border-radius:20px;padding:0 10px;font-size:.82rem;font-weight:700}
+footer{text-align:center;color:var(--soft);padding:40px 16px 30px;font-size:.9rem}
+footer a{color:var(--deep);font-weight:700}
+@media(max-width:760px){.three{grid-template-columns:1fr}.bar{grid-template-columns:104px 1fr 44px;font-size:.78rem}}
+</style>
+</head>
+<body>
+<nav><div><a href="#concept">Concept</a><a href="#architecture">Architecture</a><a href="#dataset">Data</a><a href="#results">Results</a><a href="#code">Code</a></div></nav>
+<header><div class="wrap">
+<div class="eyebrow">Python research code</div>
+<h1>SpecRA-Net</h1>
+<p>A network that finds polyps in colonoscopy images. It looks at the whole picture through its frequencies, and it is tested on hospitals and cameras it never saw while learning.</p>
+<a class="btn" href="#dataset">See the examples</a><a class="btn ghost" href="#results">Jump to results</a>
+</div></header>
+
+<section id="concept"><div class="wrap">
+<div class="eyebrow">The concept</div><h2>What it does</h2>
+<p class="lead">A polyp is a small growth on the wall of the colon, and some polyps later turn into cancer. <b>Segmentation</b> means deciding for every pixel of a picture whether it belongs to a polyp. SpecRA-Net takes a colonoscopy image and gives back that mask.</p>
+<div class="three">
+<div class="card"><b>Polyps can be tiny</b><p>In the unseen datasets many polyps cover less than 2% of the image.</p></div>
+<div class="card"><b>Hospitals differ</b><p>Scopes, light and colour change from one centre to another, and accuracy often drops.</p></div>
+<div class="card"><b>A miss can hurt</b><p>A polyp that is not seen during colonoscopy stays in the patient.</p></div>
+</div>
+<h3>Five ideas behind it</h3>
+<details><summary>1. A mask and how it is scored</summary>
+<p>The network gives each pixel a number between 0 and 1: how likely it is to be polyp. Pixels above a threshold, normally 0.5, form the mask.</p>
+<p>The <b>Dice score</b> says how much the mask and the doctor's drawing overlap. 1 means a perfect match and 0 means no overlap.</p></details>
+<details><summary>2. SpecGate: looking at the whole image at once</summary>
+<p>A normal convolution looks through a small window, so it leans on local colour and texture.</p>
+<p>A <b>Fourier transform</b> rewrites a feature map as waves of different frequencies. Every wave covers the whole image. SpecRA-Net multiplies these waves by a learned filter and turns them back, so each position receives information from everywhere. A small gate decides how much of this to keep. It starts as doing nothing, so training adds only what helps.</p></details>
+<details><summary>3. Reverse attention: look again at the edges</summary>
+<p>A first rough map marks the obvious part of the polyp. Reverse attention then hides that part and asks the next step to study what is left: the borders and any missed area. This happens three times. The idea comes from <b>PraNet</b>, the design SpecRA-Net is built on.</p></details>
+<details><summary>4. Testing on data it never saw</summary>
+<p>All 11 models learn only from Kvasir-SEG, starting from random weights. They are then tested on three other datasets from other centres and devices. This shows how a model may behave in a new clinic.</p></details>
+<details><summary>5. Risk control: choosing how careful to be</summary>
+<p><b>Conformal risk control</b> picks the threshold using a few calibration images, so that the expected share of missed polyp pixels stays below a chosen limit, for example 10%.</p>
+<p>A stricter limit lowers the threshold and makes the mask larger. The promise holds only when the calibration images look like the new ones.</p></details>
+<details><summary>How other models do it</summary>
+<p><b>U-Net family</b> (U-Net, Attention U-Net, UNet++, ResUNet++): shrink the image step by step, then enlarge it again, copying details across.</p>
+<p><b>DeepLabV3+ and PraNet</b>: DeepLabV3+ looks wider with spaced-out filters; PraNet refines a rough map with reverse attention.</p>
+<p><b>Newer blocks</b> (TransUNet, SegFormer, VM-UNet, U-KAN): attention, state space scanning or learnable activation functions.</p></details>
+</div></section>
+
+<section id="architecture"><div class="wrap">
+<div class="eyebrow">The architecture</div><h2>How the pieces fit</h2>
+<p class="lead">Four residual stages read the image. Two SpecGates sit after stage 3 and two after stage 4. A partial decoder makes a coarse map, and three reverse attention steps sharpen it. The model has 8.69 million parameters and needs 4.05 GFLOPs at 256 by 256.</p>
+<figure class="scroll"><a href="figures/architecture.png" target="_blank"><img class="wide" src="figures/architecture.png" alt="Architecture of SpecRA-Net"></a><figcaption>Tap the picture to enlarge it.</figcaption></figure>
+<details><summary>Training, selection and testing pipeline</summary><img src="figures/pipeline.png" alt="Training, selection and testing pipeline" style="width:100%;max-width:620px;margin:auto"></details>
+</div></section>
+
+<section id="dataset"><div class="wrap">
+<div class="eyebrow">The data</div><h2>Sample data</h2>
+<p class="lead">Four public colonoscopy datasets. Only Kvasir-SEG is used for training.</p>
+<div class="scroll"><table><tr><th>Dataset</th><th>Images</th><th>Train</th><th>Validation or calibration</th><th>Test</th></tr>
+<tr><td>Kvasir-SEG</td><td>1000</td><td>800</td><td>100</td><td>100</td></tr>
+<tr><td>CVC-ClinicDB</td><td>612</td><td>none</td><td>300</td><td>312</td></tr>
+<tr><td>CVC-ColonDB</td><td>380</td><td>none</td><td>180</td><td>200</td></tr>
+<tr><td>ETIS-Larib</td><td>196</td><td>none</td><td>100</td><td>96</td></tr></table></div>
+<h3>Sample images</h3>
+<figure><img src="figures/dataset_collage.jpg" alt="Sample test images from the four datasets"></figure>
+<h3>What the model marks</h3>
+<figure><img src="figures/predictions_collage.jpg" alt="Predicted outlines in red, true outlines in green, with Dice scores"><figcaption>Red: SpecRA-Net. Green: the doctor's mask. The number is the Dice score. These are mostly good cases; the last one shows a failure.</figcaption></figure>
+</div></section>
+
+<section id="results"><div class="wrap">
+<div class="eyebrow">The results</div><h2>How well it did on unseen data</h2>
+<p class="lead">SpecRA-Net has the best mean rank over the three unseen datasets (1.67). It is first on CVC-ClinicDB and CVC-ColonDB. VM-UNet keeps a slightly higher mean Dice and needs 6.5 times more computation. These are single runs, and several gaps are small.</p>
+<div class="card"><b>Mean Dice on the three unseen datasets</b><div style="margin-top:10px"><div class="bar"><span>VM-UNet</span><i style="width:93.2%"></i><b>0.653</b></div><div class="bar me"><span>SpecRA-Net</span><i style="width:92.3%"></i><b>0.646</b></div><div class="bar"><span>PraNet</span><i style="width:90.6%"></i><b>0.634</b></div><div class="bar"><span>DeepLabV3+</span><i style="width:90.0%"></i><b>0.630</b></div><div class="bar"><span>TransUNet</span><i style="width:84.3%"></i><b>0.590</b></div><div class="bar"><span>Attention U-Net</span><i style="width:81.0%"></i><b>0.567</b></div><div class="bar"><span>SegFormer</span><i style="width:80.7%"></i><b>0.565</b></div><div class="bar"><span>UNet++</span><i style="width:80.2%"></i><b>0.562</b></div><div class="bar"><span>U-Net</span><i style="width:79.9%"></i><b>0.559</b></div><div class="bar"><span>U-KAN</span><i style="width:77.6%"></i><b>0.543</b></div><div class="bar"><span>ResUNet++</span><i style="width:77.0%"></i><b>0.539</b></div></div></div>
+<h3>Graphs</h3>
+<div class="tabs"><button type="button" class="on" data-p="g1">Dice by polyp size</button><button type="button" data-p="g2">Risk control</button></div>
+<figure class="pane on" id="g1"><img src="figures/dice_by_size.png" alt="Dice by polyp size on the three unseen datasets"><figcaption>S, M and L are small, medium and large polyps.</figcaption></figure>
+<figure class="pane" id="g2"><img src="figures/risk_control.png" alt="Missed pixel rate against the threshold"><figcaption>A threshold learned on Kvasir-SEG (blue) misses too much on new data.</figcaption></figure>
+<h3>Tables</h3>
+<details><summary>All 11 models</summary><div class="scroll"><table><tr><th>Model</th><th>Param. (M)</th><th>GFLOPs</th><th>Kvasir</th><th>Clinic</th><th>Colon</th><th>ETIS</th><th>Unseen mean</th><th>Rank</th></tr><tr class=me><td>SpecRA-Net</td><td>8.69</td><td>4.05</td><td>0.873</td><td>0.779</td><td>0.662</td><td>0.496</td><td>0.646</td><td>1.67</td></tr><tr><td>VM-UNet</td><td>6.49</td><td>26.26</td><td>0.869</td><td>0.740</td><td>0.645</td><td>0.572</td><td>0.653</td><td>2.33</td></tr><tr><td>PraNet</td><td>7.77</td><td>3.90</td><td>0.890</td><td>0.777</td><td>0.635</td><td>0.491</td><td>0.634</td><td>3.33</td></tr><tr><td>DeepLabV3+</td><td>7.11</td><td>7.37</td><td>0.887</td><td>0.765</td><td>0.635</td><td>0.490</td><td>0.630</td><td>3.67</td></tr><tr><td>TransUNet</td><td>6.90</td><td>10.03</td><td>0.881</td><td>0.664</td><td>0.604</td><td>0.503</td><td>0.590</td><td>5.67</td></tr><tr><td>Attention U-Net</td><td>7.85</td><td>24.68</td><td>0.860</td><td>0.715</td><td>0.546</td><td>0.441</td><td>0.567</td><td>7.33</td></tr><tr><td>SegFormer</td><td>4.70</td><td>2.24</td><td>0.836</td><td>0.719</td><td>0.517</td><td>0.458</td><td>0.565</td><td>7.67</td></tr><tr><td>UNet++</td><td>9.16</td><td>68.98</td><td>0.883</td><td>0.686</td><td>0.531</td><td>0.468</td><td>0.562</td><td>8.00</td></tr><tr><td>U-Net</td><td>7.76</td><td>24.14</td><td>0.851</td><td>0.701</td><td>0.549</td><td>0.427</td><td>0.559</td><td>8.00</td></tr><tr><td>ResUNet++</td><td>8.60</td><td>23.48</td><td>0.848</td><td>0.616</td><td>0.572</td><td>0.430</td><td>0.539</td><td>8.67</td></tr><tr><td>U-KAN</td><td>6.09</td><td>13.43</td><td>0.868</td><td>0.684</td><td>0.531</td><td>0.415</td><td>0.543</td><td>9.67</td></tr></table></div></details>
+<details><summary>SpecRA-Net in detail</summary><div class="scroll"><table><tr><th>Test set</th><th>Dice</th><th>IoU</th><th>Precision</th><th>Recall</th><th>Failed</th></tr><tr><td>Kvasir-SEG</td><td>0.873</td><td>0.805</td><td>0.877</td><td>0.910</td><td>0.0%</td></tr><tr><td>CVC-ClinicDB</td><td>0.779</td><td>0.692</td><td>0.802</td><td>0.830</td><td>4.8%</td></tr><tr><td>CVC-ColonDB</td><td>0.662</td><td>0.579</td><td>0.677</td><td>0.714</td><td>18.0%</td></tr><tr><td>ETIS-Larib</td><td>0.496</td><td>0.443</td><td>0.481</td><td>0.612</td><td>38.5%</td></tr></table></div><p>Failed is the share of images with a Dice score below 0.1.</p></details>
+<details><summary>Ablation: what each change did</summary><div class="scroll"><table><tr><th>Model</th><th>Change</th><th>Val.</th><th>Clinic</th><th>Colon</th><th>ETIS</th><th>Unseen mean</th></tr><tr><td>M1</td><td>PraNet, no gate</td><td>0.879</td><td>0.777</td><td>0.635</td><td>0.491</td><td>0.634</td></tr><tr><td>M2</td><td>instance and batch norm</td><td>0.874</td><td>0.685</td><td>0.563</td><td>0.449</td><td>0.566</td></tr><tr><td>M3</td><td>one gate, stages 3 and 4</td><td>0.875</td><td>0.762</td><td>0.643</td><td>0.506</td><td>0.637</td></tr><tr><td>M4</td><td>one gate, stages 2 to 4</td><td>0.880</td><td>0.739</td><td>0.609</td><td>0.479</td><td>0.609</td></tr><tr><td>M5</td><td>gates plus decoder gate</td><td>0.877</td><td>0.769</td><td>0.635</td><td>0.478</td><td>0.627</td></tr><tr><td>M6</td><td>one gate plus mixed norm</td><td>0.870</td><td>0.738</td><td>0.605</td><td>0.431</td><td>0.591</td></tr><tr class=me><td>M7</td><td>two gates, stages 3 and 4 (SpecRA-Net)</td><td>0.878</td><td>0.779</td><td>0.662</td><td>0.496</td><td>0.646</td></tr></table></div></details>
+<details><summary>Risk control</summary><p>Each cell: missed polyp pixels / share of the image that is marked.</p><div class="scroll"><table><tr><th>Test set</th><th>Limit</th><th>Calibrated on Kvasir</th><th>Calibrated on the new dataset</th></tr><tr><td>CVC-ClinicDB</td><td>5%</td><td>7.2% / 13%</td><td>4.7% / 17%</td></tr><tr><td>CVC-ClinicDB</td><td>10%</td><td>14.7% / 9%</td><td>8.1% / 12%</td></tr><tr><td>CVC-ClinicDB</td><td>20%</td><td>26.3% / 6%</td><td>17.2% / 8%</td></tr><tr><td>CVC-ColonDB</td><td>5%</td><td>19.0% / 9%</td><td>0.0% / 100%</td></tr><tr><td>CVC-ColonDB</td><td>10%</td><td>26.7% / 5%</td><td>16.9% / 11%</td></tr><tr><td>CVC-ColonDB</td><td>20%</td><td>40.9% / 3%</td><td>25.3% / 6%</td></tr><tr><td>ETIS-Larib</td><td>5%</td><td>21.8% / 15%</td><td>0.0% / 100%</td></tr><tr><td>ETIS-Larib</td><td>10%</td><td>35.4% / 9%</td><td>0.0% / 100%</td></tr><tr><td>ETIS-Larib</td><td>20%</td><td>48.2% / 5%</td><td>17.1% / 21%</td></tr></table></div><p>With calibration on the new dataset SpecRA-Net meets 7 of 9 limits. PraNet, its base design, meets 3; several other models also meet 6 to 8. The price is large masks: where no threshold fits, the whole image is marked.</p></details>
+</div></section>
+
+<section id="code"><div class="wrap">
+<div class="eyebrow">The code</div><h2>Run it yourself</h2>
+<p class="lead">You need a web browser and a free Kaggle account, which gives you a GPU. This is research code and not a medical device.</p>
+<a class="btn" href="https://github.com/Nirban-Roy/SpecRA-Net/archive/refs/heads/main.zip">⬇ Download the code (.zip)</a>
+<details open><summary>Main model</summary><ol><li>Get the code: press <span class="ui" style="background:#238636;color:#ffffff">&lt;&gt; Code</span> and then <span class="ui" style="background:#30363d;color:#ffffff">Download ZIP</span> Unzip it.</li><li>Log in to kaggle.com, press <span class="ui" style="background:#ffcb2f;color:#1f1f1f">+ Create</span> then <span class="ui" style="background:#ffcb2f;color:#1f1f1f">New Notebook</span></li><li><span class="ui" style="background:#ffcb2f;color:#1f1f1f">File</span> → <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Import Notebook</span> → <code>main-model/SpecRA-Net/SpecRA-Net.ipynb</code></li><li><span class="ui" style="background:#ffcb2f;color:#1f1f1f">+ Add Input</span> → add these four datasets: <code>debeshjha1/kvasirseg</code> <code>balraj98/cvcclinicdb</code> <code>longvil/cvc-colondb</code> <code>nguyenvoquocduong/etis-laribpolypdb</code></li><li>Session options: <span class="ui" style="background:#ffcb2f;color:#1f1f1f">GPU T4 x2</span></li><li><span class="ui" style="background:#30363d;color:#ffffff">Save Version</span> → <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Save &amp; Run All (Commit)</span> → <span class="ui" style="background:#30363d;color:#ffffff">Save</span></li><li>From the <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Output</span> tab, download the results.</li></ol></details>
+<details><summary>Comparison models</summary><ol><li><span class="ui" style="background:#ffcb2f;color:#1f1f1f">New Notebook</span> → <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Import Notebook</span> → one notebook from <code>comparison/</code> for example <code>comparison/PraNet/PraNet.ipynb</code></li><li>Add the same four datasets and settings, then <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Save &amp; Run All (Commit)</span></li></ol></details>
+</div></section>
+
+<footer>Datasets: Kvasir-SEG (Jha et al.), CVC-ClinicDB (Bernal et al.), CVC-ColonDB (Tajbakhsh et al.), ETIS-Larib (Silva et al.).<br>Made by <a href="http://www.nirbanroy.com">Nirban Roy</a></footer>
+<script>
+for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
+  for (const x of document.querySelectorAll('.tabs button')) x.classList.toggle('on', x === b);
+  for (const p of document.querySelectorAll('.pane')) p.classList.toggle('on', p.id === b.dataset.p);
+};
+</script>
+</body>
+</html>
