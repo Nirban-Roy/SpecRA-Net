@@ -28,9 +28,41 @@ header .eyebrow{color:#ffc477}
 .btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffffa0}
 section{padding:clamp(36px,6vw,56px) 0 0}
 .lead{color:var(--soft);max-width:68ch;margin-bottom:18px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--deep);border-radius:14px;padding:18px}
-.card p{font-size:.93rem;color:var(--soft);margin-top:6px}
+.demo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.stage{display:flex;flex-direction:column}
+.screen{flex:1;display:flex;flex-direction:column;background:#000;border-radius:14px;overflow:hidden}
+.stage svg{display:block;width:100%;flex:1 1 0;min-height:300px}
+.screen .now{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#10231a;color:#fff;font-weight:700;font-size:.88rem;line-height:1.3}
+.btns{display:flex;gap:6px;flex:none}
+.stage button{border:1px solid #ffffff66;background:transparent;border-radius:20px;padding:3px 12px;cursor:pointer;font:600 .8rem system-ui,sans-serif;color:#fff;white-space:nowrap}
+.stage button:hover{background:var(--acc);border-color:var(--acc)}
+#waves{transition-duration:.35s}
+.ly{opacity:0;transition:opacity .9s}
+.ly.on{opacity:1}
+#shape{fill:#e53935;fill-opacity:0;stroke:#ff3b30;stroke-width:3.5;stroke-linejoin:round;opacity:0;transition:opacity .9s,fill-opacity .9s,fill .9s}
+#margin{fill:none;stroke:#ffa726;stroke-width:0;stroke-linejoin:round;opacity:.6;transition:stroke-width 2.2s}
+.drift{animation:drift 2.4s linear infinite}
+.drift2{animation:drift 3.4s linear infinite reverse}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.story{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;grid-auto-rows:1fr;gap:7px}
+.story li{counter-increment:s;position:relative;display:flex;flex-direction:column;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px 6px 46px;cursor:pointer;transition:border-color .4s,box-shadow .4s}
+.story li::before{content:counter(s);position:absolute;left:11px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:#e8f1ea;color:var(--deep);font:800 .8rem/24px system-ui,sans-serif;text-align:center}
+.story li b{display:block;color:var(--deep);font-size:.92rem;line-height:1.4}
+.story li span{display:block;font-size:.85rem;color:var(--soft);line-height:1.4}
+.story em{font-style:normal;font-weight:700;color:var(--deep)}
+#say em{font-style:normal;font-weight:700;color:var(--deep)}
+.story li.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.story li.on::before{background:var(--acc);color:#fff}
+.note{font-size:.82rem;color:var(--soft);margin-top:6px}
+#say{display:none}
+figcaption.explain{font-size:.95rem;line-height:1.7;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--deep);border-radius:14px;padding:16px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair figure{margin:0}
+.term{background:#0b0f14;border:1px solid #2a323c;border-radius:12px;padding:14px 16px;margin-bottom:14px;color:#d7e3ee}
+.line{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;padding:6px 0;font-size:.92rem;line-height:2}
+.line b{color:#3fb950;font:700 .85rem/2.15 Consolas,Menlo,monospace}
+.term code{background:#1c2733;color:#7ee0c3;font-weight:700;padding:2px 7px}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:700;color:var(--deep)}
 details[open]>summary{margin-bottom:10px}
@@ -51,12 +83,12 @@ tr.me td{background:#fdf0e0;font-weight:700}
 .tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font:600 .86rem system-ui,sans-serif;color:var(--deep)}
 .tabs button.on{background:var(--deep);border-color:var(--deep);color:#fff}
 .pane{display:none}.pane.on{display:block}
-ol{padding-left:22px}ol li{margin:6px 0}
 code{background:#e8f1ea;border-radius:5px;padding:1px 6px;font-size:.85em;overflow-wrap:anywhere}
-.ui{display:inline-block;border-radius:20px;padding:0 10px;font-size:.82rem;font-weight:700}
+.ui{display:inline-block;border-radius:20px;padding:0 11px;font-size:.82rem;font-weight:700;line-height:1.75}
 footer{text-align:center;color:var(--soft);padding:40px 16px 30px;font-size:.9rem}
 footer a{color:var(--deep);font-weight:700}
-@media(max-width:760px){.three{grid-template-columns:1fr}.bar{grid-template-columns:104px 1fr 44px;font-size:.78rem}}
+@media(max-width:899px){.demo{grid-template-columns:minmax(0,1fr)}.stage{width:100%;max-width:480px;margin:auto}.screen{flex:none}.stage svg{flex:none;height:auto;aspect-ratio:1;min-height:0}.story{display:none}#say{display:block;min-height:7.6em;background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:.92rem;line-height:1.5}}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:104px 1fr 44px;font-size:.78rem}}
 </style>
 </head>
 <body>
@@ -65,42 +97,49 @@ footer a{color:var(--deep);font-weight:700}
 <div class="eyebrow">Python research code</div>
 <h1>SpecRA-Net</h1>
 <p>A network that finds polyps in colonoscopy images. It looks at the whole picture through its frequencies, and it is tested on hospitals and cameras it never saw while learning.</p>
-<a class="btn" href="#dataset">See the examples</a><a class="btn ghost" href="#results">Jump to results</a>
+<a class="btn" href="#concept">Try it now</a><a class="btn ghost" href="#results">Jump to results</a>
 </div></header>
 
 <section id="concept"><div class="wrap">
 <div class="eyebrow">The concept</div><h2>What it does</h2>
-<p class="lead">A polyp is a small growth on the wall of the colon, and some polyps later turn into cancer. <b>Segmentation</b> means deciding for every pixel of a picture whether it belongs to a polyp. SpecRA-Net takes a colonoscopy image and gives back that mask.</p>
-<div class="three">
-<div class="card"><b>Polyps can be tiny</b><p>In the unseen datasets many polyps cover less than 2% of the image.</p></div>
-<div class="card"><b>Hospitals differ</b><p>Scopes, light and colour change from one centre to another, and accuracy often drops.</p></div>
-<div class="card"><b>A miss can hurt</b><p>A polyp that is not seen during colonoscopy stays in the patient.</p></div>
+<p class="lead">A polyp is a small growth on the wall of the colon, and some polyps later turn into cancer. SpecRA-Net looks at a colonoscopy picture and colours in exactly where the polyp is. This is called <b>segmentation</b>: a yes or no answer for every pixel. Watch it happen below.</p>
+<div class="demo">
+<div class="stage">
+<div class="screen">
+<svg id="demo" viewBox="0 0 360 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animation of a polyp being segmented step by step">
+<defs><clipPath id="frame"><rect width="360" height="358"/></clipPath><filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<g clip-path="url(#frame)">
+<image href="figures/demo_polyp.jpg" width="360" height="360"/>
+<g id="waves" class="ly"><rect width="360" height="360" fill="#062b33" opacity=".35"/><g class="drift" id="w1"></g><g transform="rotate(62 180 180)"><g class="drift2" id="w2"></g></g></g>
+<path id="rough" class="ly" fill="#ffb347" fill-opacity=".75" filter="url(#blur)"/>
+<path id="margin"/>
+<path id="shape"/>
+<image id="result" class="ly" href="figures/demo_result.jpg" width="360" height="360"/>
+<g id="chip" class="ly"><rect x="10" y="10" width="112" height="28" rx="14" fill="#000" fill-opacity=".65"/><text id="chiptext" x="66" y="29" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="system-ui,sans-serif"></text></g>
+</g>
+</svg>
+<div class="now"><span id="now"></span><span class="btns"><button type="button" id="again">Watch again</button><button type="button" id="pause">Pause</button></span></div>
 </div>
-<h3>Five ideas behind it</h3>
-<details><summary>1. A mask and how it is scored</summary>
-<p>The network gives each pixel a number between 0 and 1: how likely it is to be polyp. Pixels above a threshold, normally 0.5, form the mask.</p>
-<p>The <b>Dice score</b> says how much the mask and the doctor's drawing overlap. 1 means a perfect match and 0 means no overlap.</p></details>
-<details><summary>2. SpecGate: looking at the whole image at once</summary>
-<p>A normal convolution looks through a small window, so it leans on local colour and texture.</p>
-<p>A <b>Fourier transform</b> rewrites a feature map as waves of different frequencies. Every wave covers the whole image. SpecRA-Net multiplies these waves by a learned filter and turns them back, so each position receives information from everywhere. A small gate decides how much of this to keep. It starts as doing nothing, so training adds only what helps.</p></details>
-<details><summary>3. Reverse attention: look again at the edges</summary>
-<p>A first rough map marks the obvious part of the polyp. Reverse attention then hides that part and asks the next step to study what is left: the borders and any missed area. This happens three times. The idea comes from <b>PraNet</b>, the design SpecRA-Net is built on.</p></details>
-<details><summary>4. Testing on data it never saw</summary>
-<p>All 11 models learn only from Kvasir-SEG, starting from random weights. They are then tested on three other datasets from other centres and devices. This shows how a model may behave in a new clinic.</p></details>
-<details><summary>5. Risk control: choosing how careful to be</summary>
-<p><b>Conformal risk control</b> picks the threshold using a few calibration images, so that the expected share of missed polyp pixels stays below a chosen limit, for example 10%.</p>
-<p>A stricter limit lowers the threshold and makes the mask larger. The promise holds only when the calibration images look like the new ones.</p></details>
-<details><summary>How other models do it</summary>
-<p><b>U-Net family</b> (U-Net, Attention U-Net, UNet++, ResUNet++): shrink the image step by step, then enlarge it again, copying details across.</p>
-<p><b>DeepLabV3+ and PraNet</b>: DeepLabV3+ looks wider with spaced-out filters; PraNet refines a rough map with reverse attention.</p>
-<p><b>Newer blocks</b> (TransUNet, SegFormer, VM-UNet, U-KAN): attention, state space scanning or learnable activation functions.</p></details>
+<p id="say"></p>
+</div>
+<ol class="story" id="story">
+<li><b>A new picture arrives</b><span>It learned from Kvasir-SEG only. This one comes from another dataset, hospital and camera.</span></li>
+<li><b>It looks at the whole picture at once</b><span><em>SpecGate</em> turns the network's notes into waves that cover the whole image, linking far-away parts.</span></li>
+<li><b>It makes a rough guess</b><span>First a blurry map of where the polyp probably is. It finds the place, but the border is still soft.</span></li>
+<li><b>It looks again at the edges, three times</b><span><em>Reverse attention</em> hides what is already found and studies the rest: borders and missed bits.</span></li>
+<li><b>Every pixel gets a yes or no</b><span>Each pixel gets a score from 0 to 1. Above 0.5 is polyp, and together they make the mask.</span></li>
+<li><b>Compare with the doctor</b><span>Red is the model, green the doctor. Their overlap, the <em>Dice score</em>, is 0.97 (1 is perfect).</span></li>
+<li><b>Be extra careful when it matters</b><span>Missing polyp is worse than marking extra. <em>Risk control</em> lowers the bar, so the mask grows.</span></li>
+</ol>
+</div>
+<p class="note">The picture, the final outline and the score are real results of the model. The waves, the rough guess and the safety border are drawings that explain the idea.</p>
 </div></section>
 
 <section id="architecture"><div class="wrap">
 <div class="eyebrow">The architecture</div><h2>How the pieces fit</h2>
-<p class="lead">Four residual stages read the image. Two SpecGates sit after stage 3 and two after stage 4. A partial decoder makes a coarse map, and three reverse attention steps sharpen it. The model has 8.69 million parameters and needs 4.05 GFLOPs at 256 by 256.</p>
-<figure class="scroll"><a href="figures/architecture.png" target="_blank"><img class="wide" src="figures/architecture.png" alt="Architecture of SpecRA-Net"></a><figcaption>Tap the picture to enlarge it.</figcaption></figure>
-<details><summary>Training, selection and testing pipeline</summary><img src="figures/pipeline.png" alt="Training, selection and testing pipeline" style="width:100%;max-width:620px;margin:auto"></details>
+<figure><div class="scroll"><a href="figures/architecture.png" target="_blank"><img class="wide" src="figures/architecture.png" alt="Architecture of SpecRA-Net"></a></div><figcaption class="explain">Read the top row first, then the bottom row (tap the picture to enlarge it). The <b>encoder</b> reads the 256&times;256 picture in four stages of small 3&times;3 filters with 48, 96, 192 and 384 channels, so the maps get smaller but richer: early stages see edges and colour, later ones see shapes. The curved shortcut lines carry the input forward, so each block only has to learn what to add. Stages 3 and 4 are each followed by two <b>SpecGate</b> blocks: a Fourier transform (FFT) writes the maps as waves that cover the whole picture, a learned filter adjusts the waves and softens very strong ones while keeping where things are, and the inverse FFT turns them back into maps. A small gate (a number from 0 to 1) decides how much of this to use, and the block starts by changing nothing, so it adds only what training finds useful. In the <b>decoder</b>, the maps from stages 2, 3 and 4 are viewed with filters of several widths, to catch both small and large polyps, and combined into one rough map. Three <b>reverse attention</b> steps then flip that map, so the areas already found are dimmed, study what is left and add a correction, each step sharper than the last. The final map is enlarged 8 times into a probability for every pixel, and pixels above the threshold become polyp. The whole model has 8.69 million parameters and needs 4.05 GFLOPs.</figcaption></figure>
+<h3>Training, selection and testing</h3>
+<figure><a href="figures/pipeline.png" target="_blank"><img src="figures/pipeline.png" alt="Training, selection and testing pipeline" style="width:100%;max-width:620px;margin:auto"></a><figcaption class="explain">Read it from top to bottom. <b>Data:</b> Kvasir-SEG is split into 800 pictures for learning, 100 for checking and 100 for testing, and each of the three unseen datasets is cut in half, one half only to set the threshold and the other only to test. <b>Training:</b> the network starts from random weights; each picture is randomly flipped, rotated, zoomed and shifted so that it is not simply memorised; the main map and three side maps are compared with the doctor's mask (BCE + Dice loss), and the AdamW optimiser corrects the weights, for 100 epochs. <b>Selection:</b> two learning rates are tried, and the rate and epoch with the best Dice on the 100 checking pictures are kept. After that the model is frozen, so test pictures never influence it. <b>Testing:</b> with the usual threshold of 0.5 we measure Dice and IoU (two overlap scores). With risk control we measure the share of polyp pixels missed and how much of the picture gets marked, once with the threshold from Kvasir-SEG and once with the threshold from the new dataset.</figcaption></figure>
 </div></section>
 
 <section id="dataset"><div class="wrap">
@@ -111,10 +150,13 @@ footer a{color:var(--deep);font-weight:700}
 <tr><td>CVC-ClinicDB</td><td>612</td><td>none</td><td>300</td><td>312</td></tr>
 <tr><td>CVC-ColonDB</td><td>380</td><td>none</td><td>180</td><td>200</td></tr>
 <tr><td>ETIS-Larib</td><td>196</td><td>none</td><td>100</td><td>96</td></tr></table></div>
-<h3>Sample images</h3>
-<figure><img src="figures/dataset_collage.jpg" alt="Sample test images from the four datasets"></figure>
-<h3>What the model marks</h3>
-<figure><img src="figures/predictions_collage.jpg" alt="Predicted outlines in red, true outlines in green, with Dice scores"><figcaption>Red: SpecRA-Net. Green: the doctor's mask. The number is the Dice score. These are mostly good cases; the last one shows a failure.</figcaption></figure>
+<h3>Pictures</h3>
+<details><summary>Sample images and what the model marks</summary>
+<div class="pair">
+<figure><a href="figures/dataset_collage.jpg" target="_blank"><img src="figures/dataset_collage.jpg" alt="Twelve test images, three from each of the four datasets"></a><figcaption>Twelve test pictures, three from each of the four datasets, exactly as the camera took them. Each column is a different dataset, with its own camera and lighting.</figcaption></figure>
+<figure><a href="figures/predictions_collage.jpg" target="_blank"><img src="figures/predictions_collage.jpg" alt="The same twelve images with predicted outlines in red, true outlines in green, and Dice scores"></a><figcaption>The same pictures after the model. Red is SpecRA-Net, green is the doctor, and the number is the Dice score (1 is perfect). The bottom right one is a failure.</figcaption></figure>
+</div>
+</details>
 </div></section>
 
 <section id="results"><div class="wrap">
@@ -123,25 +165,80 @@ footer a{color:var(--deep);font-weight:700}
 <div class="card"><b>Mean Dice on the three unseen datasets</b><div style="margin-top:10px"><div class="bar"><span>VM-UNet</span><i style="width:93.2%"></i><b>0.653</b></div><div class="bar me"><span>SpecRA-Net</span><i style="width:92.3%"></i><b>0.646</b></div><div class="bar"><span>PraNet</span><i style="width:90.6%"></i><b>0.634</b></div><div class="bar"><span>DeepLabV3+</span><i style="width:90.0%"></i><b>0.630</b></div><div class="bar"><span>TransUNet</span><i style="width:84.3%"></i><b>0.590</b></div><div class="bar"><span>Attention U-Net</span><i style="width:81.0%"></i><b>0.567</b></div><div class="bar"><span>SegFormer</span><i style="width:80.7%"></i><b>0.565</b></div><div class="bar"><span>UNet++</span><i style="width:80.2%"></i><b>0.562</b></div><div class="bar"><span>U-Net</span><i style="width:79.9%"></i><b>0.559</b></div><div class="bar"><span>U-KAN</span><i style="width:77.6%"></i><b>0.543</b></div><div class="bar"><span>ResUNet++</span><i style="width:77.0%"></i><b>0.539</b></div></div></div>
 <h3>Graphs</h3>
 <div class="tabs"><button type="button" class="on" data-p="g1">Dice by polyp size</button><button type="button" data-p="g2">Risk control</button></div>
-<figure class="pane on" id="g1"><img src="figures/dice_by_size.png" alt="Dice by polyp size on the three unseen datasets"><figcaption>S, M and L are small, medium and large polyps.</figcaption></figure>
-<figure class="pane" id="g2"><img src="figures/risk_control.png" alt="Missed pixel rate against the threshold"><figcaption>A threshold learned on Kvasir-SEG (blue) misses too much on new data.</figcaption></figure>
+<figure class="pane on" id="g1"><a href="figures/dice_by_size.png" target="_blank"><img src="figures/dice_by_size.png" alt="Dice by polyp size on the three unseen datasets"></a><figcaption><b>How to read it:</b> taller bars are better. S, M and L are small (under 2% of the picture), medium (2 to 10%) and large (over 10%) polyps; the number under each letter is how many there are.<br><b>What it shows:</b> small polyps are the hardest for every model. SpecRA-Net (red) has the tallest small-polyp bar on ClinicDB and ColonDB, while VM-UNet does better on ETIS. There are very few large polyps in ColonDB and ETIS, so read those bars with care.</figcaption></figure>
+<figure class="pane" id="g2"><a href="figures/risk_control.png" target="_blank"><img src="figures/risk_control.png" alt="Missed pixel rate against the threshold"></a><figcaption><b>How to read it:</b> the red line shows the share of polyp pixels missed (risk) for each threshold. Lower is safer. The black dashed line is the goal: miss at most 10%.<br><b>What it shows:</b> the threshold learned on Kvasir-SEG (blue dots) lands where the red line is above the goal, so it misses too much on new data. The threshold learned on the new dataset (green) is much lower. That reaches the goal on ClinicDB, gets closer but not below it on ColonDB, and on ETIS the only safe choice is to mark the whole picture, which is not useful.</figcaption></figure>
 <h3>Tables</h3>
 <details><summary>All 11 models</summary><div class="scroll"><table><tr><th>Model</th><th>Param. (M)</th><th>GFLOPs</th><th>Kvasir</th><th>Clinic</th><th>Colon</th><th>ETIS</th><th>Unseen mean</th><th>Rank</th></tr><tr class=me><td>SpecRA-Net</td><td>8.69</td><td>4.05</td><td>0.873</td><td>0.779</td><td>0.662</td><td>0.496</td><td>0.646</td><td>1.67</td></tr><tr><td>VM-UNet</td><td>6.49</td><td>26.26</td><td>0.869</td><td>0.740</td><td>0.645</td><td>0.572</td><td>0.653</td><td>2.33</td></tr><tr><td>PraNet</td><td>7.77</td><td>3.90</td><td>0.890</td><td>0.777</td><td>0.635</td><td>0.491</td><td>0.634</td><td>3.33</td></tr><tr><td>DeepLabV3+</td><td>7.11</td><td>7.37</td><td>0.887</td><td>0.765</td><td>0.635</td><td>0.490</td><td>0.630</td><td>3.67</td></tr><tr><td>TransUNet</td><td>6.90</td><td>10.03</td><td>0.881</td><td>0.664</td><td>0.604</td><td>0.503</td><td>0.590</td><td>5.67</td></tr><tr><td>Attention U-Net</td><td>7.85</td><td>24.68</td><td>0.860</td><td>0.715</td><td>0.546</td><td>0.441</td><td>0.567</td><td>7.33</td></tr><tr><td>SegFormer</td><td>4.70</td><td>2.24</td><td>0.836</td><td>0.719</td><td>0.517</td><td>0.458</td><td>0.565</td><td>7.67</td></tr><tr><td>UNet++</td><td>9.16</td><td>68.98</td><td>0.883</td><td>0.686</td><td>0.531</td><td>0.468</td><td>0.562</td><td>8.00</td></tr><tr><td>U-Net</td><td>7.76</td><td>24.14</td><td>0.851</td><td>0.701</td><td>0.549</td><td>0.427</td><td>0.559</td><td>8.00</td></tr><tr><td>ResUNet++</td><td>8.60</td><td>23.48</td><td>0.848</td><td>0.616</td><td>0.572</td><td>0.430</td><td>0.539</td><td>8.67</td></tr><tr><td>U-KAN</td><td>6.09</td><td>13.43</td><td>0.868</td><td>0.684</td><td>0.531</td><td>0.415</td><td>0.543</td><td>9.67</td></tr></table></div></details>
 <details><summary>SpecRA-Net in detail</summary><div class="scroll"><table><tr><th>Test set</th><th>Dice</th><th>IoU</th><th>Precision</th><th>Recall</th><th>Failed</th></tr><tr><td>Kvasir-SEG</td><td>0.873</td><td>0.805</td><td>0.877</td><td>0.910</td><td>0.0%</td></tr><tr><td>CVC-ClinicDB</td><td>0.779</td><td>0.692</td><td>0.802</td><td>0.830</td><td>4.8%</td></tr><tr><td>CVC-ColonDB</td><td>0.662</td><td>0.579</td><td>0.677</td><td>0.714</td><td>18.0%</td></tr><tr><td>ETIS-Larib</td><td>0.496</td><td>0.443</td><td>0.481</td><td>0.612</td><td>38.5%</td></tr></table></div><p>Failed is the share of images with a Dice score below 0.1.</p></details>
 <details><summary>Ablation: what each change did</summary><div class="scroll"><table><tr><th>Model</th><th>Change</th><th>Val.</th><th>Clinic</th><th>Colon</th><th>ETIS</th><th>Unseen mean</th></tr><tr><td>M1</td><td>PraNet, no gate</td><td>0.879</td><td>0.777</td><td>0.635</td><td>0.491</td><td>0.634</td></tr><tr><td>M2</td><td>instance and batch norm</td><td>0.874</td><td>0.685</td><td>0.563</td><td>0.449</td><td>0.566</td></tr><tr><td>M3</td><td>one gate, stages 3 and 4</td><td>0.875</td><td>0.762</td><td>0.643</td><td>0.506</td><td>0.637</td></tr><tr><td>M4</td><td>one gate, stages 2 to 4</td><td>0.880</td><td>0.739</td><td>0.609</td><td>0.479</td><td>0.609</td></tr><tr><td>M5</td><td>gates plus decoder gate</td><td>0.877</td><td>0.769</td><td>0.635</td><td>0.478</td><td>0.627</td></tr><tr><td>M6</td><td>one gate plus mixed norm</td><td>0.870</td><td>0.738</td><td>0.605</td><td>0.431</td><td>0.591</td></tr><tr class=me><td>M7</td><td>two gates, stages 3 and 4 (SpecRA-Net)</td><td>0.878</td><td>0.779</td><td>0.662</td><td>0.496</td><td>0.646</td></tr></table></div></details>
-<details><summary>Risk control</summary><p>Each cell: missed polyp pixels / share of the image that is marked.</p><div class="scroll"><table><tr><th>Test set</th><th>Limit</th><th>Calibrated on Kvasir</th><th>Calibrated on the new dataset</th></tr><tr><td>CVC-ClinicDB</td><td>5%</td><td>7.2% / 13%</td><td>4.7% / 17%</td></tr><tr><td>CVC-ClinicDB</td><td>10%</td><td>14.7% / 9%</td><td>8.1% / 12%</td></tr><tr><td>CVC-ClinicDB</td><td>20%</td><td>26.3% / 6%</td><td>17.2% / 8%</td></tr><tr><td>CVC-ColonDB</td><td>5%</td><td>19.0% / 9%</td><td>0.0% / 100%</td></tr><tr><td>CVC-ColonDB</td><td>10%</td><td>26.7% / 5%</td><td>16.9% / 11%</td></tr><tr><td>CVC-ColonDB</td><td>20%</td><td>40.9% / 3%</td><td>25.3% / 6%</td></tr><tr><td>ETIS-Larib</td><td>5%</td><td>21.8% / 15%</td><td>0.0% / 100%</td></tr><tr><td>ETIS-Larib</td><td>10%</td><td>35.4% / 9%</td><td>0.0% / 100%</td></tr><tr><td>ETIS-Larib</td><td>20%</td><td>48.2% / 5%</td><td>17.1% / 21%</td></tr></table></div><p>With calibration on the new dataset SpecRA-Net meets 7 of 9 limits. PraNet, its base design, meets 3; several other models also meet 6 to 8. The price is large masks: where no threshold fits, the whole image is marked.</p></details>
+<details><summary>Risk control</summary><div class="scroll"><table><tr><th>Test set</th><th>Limit</th><th>Threshold set with Kvasir pictures</th><th>Threshold set with new-dataset pictures</th></tr><tr><td>CVC-ClinicDB</td><td>5%</td><td>7.2% / 13%</td><td>4.7% / 17%</td></tr><tr><td>CVC-ClinicDB</td><td>10%</td><td>14.7% / 9%</td><td>8.1% / 12%</td></tr><tr><td>CVC-ClinicDB</td><td>20%</td><td>26.3% / 6%</td><td>17.2% / 8%</td></tr><tr><td>CVC-ColonDB</td><td>5%</td><td>19.0% / 9%</td><td>0.0% / 100%</td></tr><tr><td>CVC-ColonDB</td><td>10%</td><td>26.7% / 5%</td><td>16.9% / 11%</td></tr><tr><td>CVC-ColonDB</td><td>20%</td><td>40.9% / 3%</td><td>25.3% / 6%</td></tr><tr><td>ETIS-Larib</td><td>5%</td><td>21.8% / 15%</td><td>0.0% / 100%</td></tr><tr><td>ETIS-Larib</td><td>10%</td><td>35.4% / 9%</td><td>0.0% / 100%</td></tr><tr><td>ETIS-Larib</td><td>20%</td><td>48.2% / 5%</td><td>17.1% / 21%</td></tr></table></div>
+<p style="margin-top:12px"><b>How to read it.</b> <i>Limit</i> is the largest share of polyp pixels the model is allowed to miss. Each cell has two numbers: first the share of polyp pixels it really missed, then the share of the whole picture it coloured as polyp. For example, 8.1% / 12% means it missed 8.1% of the polyp and coloured 12% of the picture.</p>
+<p><b>Setting the threshold.</b> The threshold is how sure the model must be before it says "polyp". Risk control picks it by trying it on some example pictures first. In the third column the examples come from Kvasir-SEG, the dataset the model learned from. In the last column they come from the new dataset, using the half that is not used for testing.</p>
+<p><b>What it shows.</b> With Kvasir-SEG examples, the model misses more than the limit in all 9 rows: a setting that works at home does not carry over. With examples from the new dataset, it stays within the limit in 7 of the 9 rows. In 3 of those 7 it can only do so by colouring the whole picture (100%), which keeps the limit but is not useful. For comparison, PraNet, the design SpecRA-Net is built on, meets 3 limits, and several other models meet 6 to 8.</p></details>
 </div></section>
 
 <section id="code"><div class="wrap">
 <div class="eyebrow">The code</div><h2>Run it yourself</h2>
 <p class="lead">You need a web browser and a free Kaggle account, which gives you a GPU. This is research code and not a medical device.</p>
 <a class="btn" href="https://github.com/Nirban-Roy/SpecRA-Net/archive/refs/heads/main.zip">⬇ Download the code (.zip)</a>
-<details open><summary>Main model</summary><ol><li>Get the code: press <span class="ui" style="background:#238636;color:#ffffff">&lt;&gt; Code</span> and then <span class="ui" style="background:#30363d;color:#ffffff">Download ZIP</span> Unzip it.</li><li>Log in to kaggle.com, press <span class="ui" style="background:#ffcb2f;color:#1f1f1f">+ Create</span> then <span class="ui" style="background:#ffcb2f;color:#1f1f1f">New Notebook</span></li><li><span class="ui" style="background:#ffcb2f;color:#1f1f1f">File</span> → <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Import Notebook</span> → <code>main-model/SpecRA-Net/SpecRA-Net.ipynb</code></li><li><span class="ui" style="background:#ffcb2f;color:#1f1f1f">+ Add Input</span> → add these four datasets: <code>debeshjha1/kvasirseg</code> <code>balraj98/cvcclinicdb</code> <code>longvil/cvc-colondb</code> <code>nguyenvoquocduong/etis-laribpolypdb</code></li><li>Session options: <span class="ui" style="background:#ffcb2f;color:#1f1f1f">GPU T4 x2</span></li><li><span class="ui" style="background:#30363d;color:#ffffff">Save Version</span> → <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Save &amp; Run All (Commit)</span> → <span class="ui" style="background:#30363d;color:#ffffff">Save</span></li><li>From the <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Output</span> tab, download the results.</li></ol></details>
-<details><summary>Comparison models</summary><ol><li><span class="ui" style="background:#ffcb2f;color:#1f1f1f">New Notebook</span> → <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Import Notebook</span> → one notebook from <code>comparison/</code> for example <code>comparison/PraNet/PraNet.ipynb</code></li><li>Add the same four datasets and settings, then <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Save &amp; Run All (Commit)</span></li></ol></details>
+<h3>Main model</h3>
+<div class="term"><div class="line"><b>01 &#10095;</b><span>Get the code: press <span class="ui" style="background:#238636;color:#ffffff">&lt;&gt; Code</span> and then <span class="ui" style="background:#30363d;color:#ffffff">Download ZIP</span> Unzip it.</span></div><div class="line"><b>02 &#10095;</b><span>Log in to kaggle.com, press <span class="ui" style="background:#ffcb2f;color:#1f1f1f">+ Create</span> then <span class="ui" style="background:#ffcb2f;color:#1f1f1f">New Notebook</span></span></div><div class="line"><b>03 &#10095;</b><span><span class="ui" style="background:#ffcb2f;color:#1f1f1f">File</span> → <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Import Notebook</span> → <code>main-model/SpecRA-Net/SpecRA-Net.ipynb</code></span></div><div class="line"><b>04 &#10095;</b><span><span class="ui" style="background:#ffcb2f;color:#1f1f1f">+ Add Input</span> → add these four datasets: <code>debeshjha1/kvasirseg</code> <code>balraj98/cvcclinicdb</code> <code>longvil/cvc-colondb</code> <code>nguyenvoquocduong/etis-laribpolypdb</code></span></div><div class="line"><b>05 &#10095;</b><span>Session options: <span class="ui" style="background:#ffcb2f;color:#1f1f1f">GPU T4 x2</span></span></div><div class="line"><b>06 &#10095;</b><span><span class="ui" style="background:#30363d;color:#ffffff">Save Version</span> → <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Save &amp; Run All (Commit)</span> → <span class="ui" style="background:#30363d;color:#ffffff">Save</span></span></div><div class="line"><b>07 &#10095;</b><span>From the <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Output</span> tab, download the results.</span></div></div>
+<h3>Comparison models</h3>
+<div class="term"><div class="line"><b>01 &#10095;</b><span><span class="ui" style="background:#ffcb2f;color:#1f1f1f">New Notebook</span> → <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Import Notebook</span> → one notebook from <code>comparison/</code> for example <code>comparison/PraNet/PraNet.ipynb</code></span></div><div class="line"><b>02 &#10095;</b><span>Add the same four datasets and settings, then <span class="ui" style="background:#ffcb2f;color:#1f1f1f">Save &amp; Run All (Commit)</span></span></div></div>
 </div></section>
 
 <footer>Datasets: Kvasir-SEG (Jha et al.), CVC-ClinicDB (Bernal et al.), CVC-ColonDB (Tajbakhsh et al.), ETIS-Larib (Silva et al.).<br>Made by <a href="http://www.nirbanroy.com">Nirban Roy</a></footer>
 <script>
+(() => {
+const P = [[[274.1,108.9],[276.6,109.6],[279.1,110.4],[281.4,111.4],[283.7,112.5],[285.8,113.8],[287.8,115.3],[289.6,116.9],[291.4,118.7],[293.0,120.6],[294.5,122.7],[295.8,124.9],[297.0,127.2],[298.1,129.7],[299.0,132.3],[299.7,135.0],[300.3,137.9],[300.8,140.8],[301.1,143.9],[301.3,147.0],[301.3,150.3],[301.1,153.6],[300.8,157.1],[300.4,160.5],[299.8,164.1],[299.0,167.7],[298.1,171.4],[297.1,175.1],[295.9,178.8],[294.5,182.6],[293.1,186.4],[291.5,190.2],[289.7,194.0],[287.8,197.8],[285.9,201.6],[283.7,205.4],[281.5,209.1],[279.2,212.8],[276.7,216.5],[274.1,220.2],[271.5,223.7],[268.7,227.2],[265.9,230.7],[263.0,234.1],[260.0,237.4],[257.0,240.6],[253.8,243.7],[250.7,246.7],[247.4,249.5],[244.2,252.3],[240.8,255.0],[237.5,257.5],[234.1,259.9],[230.8,262.2],[227.4,264.3],[224.0,266.3],[220.6,268.1],[217.2,269.8],[213.8,271.4],[210.5,272.7],[207.2,273.9],[203.9,275.0],[200.7,275.9],[197.5,276.6],[194.4,277.1],[191.3,277.5],[188.3,277.7],[185.4,277.8],[182.6,277.6],[179.8,277.3],[177.1,276.8],[174.6,276.2],[172.1,275.4],[169.8,274.4],[167.5,273.3],[165.4,272.0],[163.4,270.5],[161.6,268.9],[159.8,267.1],[158.2,265.2],[156.7,263.1],[155.4,260.9],[154.2,258.6],[153.1,256.1],[152.2,253.5],[151.5,250.7],[150.9,247.9],[150.4,244.9],[150.1,241.9],[149.9,238.7],[149.9,235.5],[150.1,232.1],[150.4,228.7],[150.8,225.2],[151.4,221.7],[152.2,218.1],[153.1,214.4],[154.1,210.7],[155.3,207.0],[156.7,203.2],[158.1,199.4],[159.7,195.6],[161.5,191.8],[163.4,188.0],[165.4,184.2],[167.5,180.4],[169.7,176.7],[172.0,172.9],[174.5,169.3],[177.1,165.6],[179.7,162.0],[182.5,158.5],[185.3,155.1],[188.2,151.7],[191.2,148.4],[194.2,145.2],[197.4,142.1],[200.5,139.1],[203.8,136.2],[207.0,133.5],[210.4,130.8],[213.7,128.3],[217.1,125.9],[220.4,123.6],[223.8,121.5],[227.2,119.5],[230.6,117.6],[234.0,116.0],[237.4,114.4],[240.7,113.1],[244.0,111.8],[247.3,110.8],[250.5,109.9],[253.7,109.2],[256.8,108.6],[259.9,108.3],[262.9,108.1],[265.8,108.0],[268.6,108.2],[271.4,108.5]],[[273.5,102.0],[276.3,101.7],[279.1,101.7],[281.8,102.0],[284.4,102.6],[286.8,103.6],[289.2,104.9],[291.4,106.5],[293.5,108.5],[295.4,110.7],[297.1,113.3],[298.7,116.1],[300.0,119.1],[301.1,122.4],[302.0,125.8],[302.6,129.5],[303.1,133.2],[303.3,137.1],[303.2,141.1],[303.0,145.2],[302.5,149.3],[301.8,153.4],[300.8,157.5],[299.7,161.6],[298.4,165.7],[296.9,169.7],[295.2,173.7],[293.4,177.6],[291.5,181.4],[289.4,185.1],[287.3,188.8],[285.0,192.3],[282.7,195.8],[280.4,199.2],[278.0,202.5],[275.6,205.7],[273.2,208.9],[270.8,212.1],[268.4,215.2],[266.0,218.3],[263.7,221.4],[261.3,224.4],[259.1,227.5],[256.8,230.6],[254.6,233.7],[252.4,236.8],[250.3,239.9],[248.1,243.1],[246.0,246.2],[243.9,249.4],[241.8,252.6],[239.6,255.7],[237.5,258.9],[235.2,262.0],[233.0,265.0],[230.6,268.0],[228.2,270.9],[225.8,273.6],[223.2,276.2],[220.5,278.7],[217.8,281.0],[214.9,283.0],[212.0,284.8],[208.9,286.4],[205.7,287.6],[202.5,288.6],[199.1,289.3],[195.7,289.6],[192.3,289.6],[188.8,289.2],[185.2,288.5],[181.7,287.4],[178.1,286.0],[174.6,284.2],[171.2,282.1],[167.8,279.7],[164.5,276.9],[161.3,273.9],[158.3,270.5],[155.4,267.0],[152.7,263.2],[150.2,259.2],[148.0,255.1],[146.0,250.8],[144.2,246.5],[142.7,242.1],[141.5,237.6],[140.6,233.2],[139.9,228.7],[139.6,224.4],[139.5,220.1],[139.8,215.9],[140.3,211.9],[141.1,208.0],[142.2,204.3],[143.6,200.8],[145.2,197.4],[147.0,194.3],[149.1,191.3],[151.4,188.5],[153.8,185.9],[156.4,183.5],[159.2,181.2],[162.0,179.1],[165.0,177.2],[168.1,175.3],[171.2,173.5],[174.4,171.8],[177.6,170.2],[180.9,168.6],[184.1,167.0],[187.4,165.3],[190.6,163.7],[193.8,162.0],[197.0,160.2],[200.1,158.3],[203.2,156.4],[206.3,154.3],[209.3,152.2],[212.3,149.9],[215.3,147.5],[218.2,145.0],[221.1,142.4],[224.0,139.7],[226.9,137.0],[229.8,134.2],[232.6,131.3],[235.5,128.5],[238.4,125.6],[241.3,122.8],[244.2,120.1],[247.1,117.4],[250.0,114.9],[252.9,112.5],[255.9,110.3],[258.8,108.3],[261.8,106.5],[264.8,105.0],[267.7,103.7],[270.6,102.7]],[[269.2,96.5],[273.3,96.1],[277.3,96.2],[281.1,96.8],[284.7,98.1],[288.1,100.0],[291.3,102.5],[294.3,105.4],[296.9,108.4],[299.3,111.5],[301.7,114.8],[303.8,118.2],[305.5,121.8],[306.3,125.5],[306.4,129.2],[305.9,133.1],[305.3,137.0],[304.8,140.9],[304.2,144.9],[303.3,148.6],[301.9,152.2],[300.1,155.7],[298.4,159.2],[296.8,162.7],[295.5,166.3],[294.2,169.9],[292.7,173.5],[291.0,177.0],[289.0,180.3],[286.9,183.6],[284.7,186.8],[282.6,190.1],[280.6,193.5],[278.7,196.9],[276.9,200.4],[275.2,203.8],[273.4,207.2],[271.6,210.6],[269.7,214.1],[267.7,217.4],[265.5,220.7],[263.1,223.8],[260.4,226.8],[257.7,229.9],[255.2,233.1],[253.0,236.4],[250.9,239.7],[249.0,243.0],[246.9,246.3],[244.7,249.6],[242.5,252.9],[240.3,256.2],[238.0,259.4],[235.7,262.4],[233.2,265.5],[230.8,268.6],[228.5,271.7],[226.3,274.8],[224.1,277.9],[221.7,280.8],[219.1,283.5],[216.1,286.0],[212.8,288.3],[209.3,290.0],[205.5,291.1],[201.4,291.5],[197.1,291.3],[193.0,290.7],[189.3,289.6],[185.8,288.2],[182.5,286.4],[179.1,284.3],[175.7,282.1],[172.5,279.8],[169.5,277.6],[166.8,275.2],[164.0,272.7],[161.2,269.9],[158.4,266.9],[155.9,263.8],[153.8,260.6],[152.1,257.2],[150.6,253.6],[148.9,250.0],[147.1,246.5],[145.4,243.1],[143.9,239.7],[142.7,236.1],[141.8,232.2],[141.1,228.2],[140.7,224.1],[140.8,220.0],[141.3,216.0],[142.1,212.1],[142.9,208.1],[143.8,204.3],[144.9,200.7],[146.3,197.2],[148.1,193.8],[150.2,190.4],[152.4,187.0],[154.7,183.7],[157.0,180.8],[159.7,178.1],[162.6,175.5],[165.8,172.8],[169.0,170.1],[172.1,167.5],[175.2,165.1],[178.4,162.9],[181.8,160.9],[185.2,159.0],[188.7,157.3],[192.3,156.0],[196.1,155.2],[200.0,154.7],[204.1,154.2],[208.1,153.7],[211.9,153.0],[215.8,152.4],[219.7,151.8],[223.7,151.0],[227.3,149.5],[230.2,147.0],[232.4,143.7],[234.1,140.0],[235.9,136.5],[238.0,133.3],[240.3,130.1],[242.3,126.8],[243.7,123.2],[244.9,119.5],[246.3,115.8],[248.1,112.5],[250.5,109.3],[253.1,106.2],[255.7,103.2],[258.5,100.6],[261.6,98.6],[265.2,97.2]]];
+const $ = id => document.getElementById(id);
+const shape = $('shape'), margin = $('margin'), story = [...document.querySelectorAll('#story li')];
+for (const [id, col] of [['w1', '#7ee0c3'], ['w2', '#ffd08a']]) {
+  let d = '';
+  for (let y = -120; y <= 480; y += 30) { d += 'M-120 ' + y; for (let x = -120; x < 540; x += 30) d += 'q15 ' + ((x / 30) % 2 ? 14 : -14) + ' 30 0'; }
+  $(id).innerHTML = '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="1.6" opacity=".75"/>';
+}
+const path = pts => 'M' + pts.map(p => p.join(' ')).join('L') + 'Z';
+let now = P[0], raf = 0;
+function morph(to, ms) {
+  cancelAnimationFrame(raf);
+  const from = now, t0 = performance.now();
+  const step = t => {
+    const k = Math.min(1, Math.max(0, (t - t0) / ms)), e = k * k * (3 - 2 * k);
+    now = from.map((p, i) => [+(p[0] + (to[i][0] - p[0]) * e).toFixed(1), +(p[1] + (to[i][1] - p[1]) * e).toFixed(1)]);
+    shape.setAttribute('d', path(now)); margin.setAttribute('d', path(now));
+    if (k < 1) raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+$('rough').setAttribute('d', path(P[0]));
+const TIME = [4000, 4500, 3500, 6600, 4200, 5000, 5000];
+let at = 0, timers = [], playing = true;
+function show(n) {
+  timers.forEach(clearTimeout); timers = []; at = n;
+  story.forEach((li, i) => li.classList.toggle('on', i === n));
+  $('now').textContent = (n + 1) + '. ' + story[n].querySelector('b').textContent;
+  $('say').innerHTML = story[n].querySelector('span').innerHTML;
+  $('waves').classList.toggle('on', n === 1);
+  $('rough').classList.toggle('on', n === 2);
+  $('result').classList.toggle('on', n === 5);
+  $('chip').classList.toggle('on', n === 3);
+  shape.style.opacity = n >= 3 ? 1 : 0;
+  shape.style.fill = n === 3 ? '#000' : '#e53935';
+  shape.style.fillOpacity = n === 3 ? .5 : n >= 4 ? .38 : 0;
+  margin.style.strokeWidth = n === 6 ? '30px' : '0px';
+  if (n === 3) {
+    now = P[0]; morph(P[0], 1); $('chiptext').textContent = 'Look 1 of 3';
+    timers.push(setTimeout(() => { $('chiptext').textContent = 'Look 2 of 3'; morph(P[1], 1400); }, 2000));
+    timers.push(setTimeout(() => { $('chiptext').textContent = 'Look 3 of 3'; morph(P[2], 1400); }, 4200));
+  } else if (n >= 4) morph(P[2], 1);
+  if (playing) timers.push(setTimeout(() => show((n + 1) % story.length), TIME[n]));
+}
+story.forEach((li, i) => li.onclick = () => show(i));
+$('again').onclick = () => { playing = true; $('pause').textContent = 'Pause'; show(0); };
+$('pause').onclick = () => { playing = !playing; $('pause').textContent = playing ? 'Pause' : 'Play'; show(at); };
+show(0);
+})();
 for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
   for (const x of document.querySelectorAll('.tabs button')) x.classList.toggle('on', x === b);
   for (const p of document.querySelectorAll('.pane')) p.classList.toggle('on', p.id === b.dataset.p);
