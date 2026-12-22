@@ -32,10 +32,8 @@ section{padding:clamp(36px,6vw,56px) 0 0}
 .stage{display:flex;flex-direction:column}
 .screen{flex:1;display:flex;flex-direction:column;background:#000;border-radius:14px;overflow:hidden}
 .stage svg{display:block;width:100%;flex:1 1 0;min-height:300px}
-.screen .now{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#10231a;color:#fff;font-weight:700;font-size:.88rem;line-height:1.3}
-.btns{display:flex;gap:6px;flex:none}
-.stage button{border:1px solid #ffffff66;background:transparent;border-radius:20px;padding:3px 12px;cursor:pointer;font:600 .8rem system-ui,sans-serif;color:#fff;white-space:nowrap}
-.stage button:hover{background:var(--acc);border-color:var(--acc)}
+.screen .now{display:flex;justify-content:center;align-items:center;text-align:center;padding:9px 12px;background:#10231a;color:#fff;font-weight:700;font-size:.88rem;line-height:1.3}
+.stage .btn{align-self:flex-start;margin:12px 0 0;padding:12px 24px;border:0;border-radius:30px;cursor:pointer;font:700 .95rem system-ui,sans-serif;box-shadow:0 3px 10px rgba(217,115,13,.4)}
 #waves{transition-duration:.35s}
 .ly{opacity:0;transition:opacity .9s}
 .ly.on{opacity:1}
@@ -119,9 +117,10 @@ footer a{color:var(--deep);font-weight:700}
 <g id="chip" class="ly"><rect x="10" y="10" width="112" height="28" rx="14" fill="#000" fill-opacity=".65"/><text id="chiptext" x="66" y="29" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="system-ui,sans-serif"></text></g>
 </g>
 </svg>
-<div class="now"><span id="now"></span><span class="btns"><button type="button" id="again">Watch again</button><button type="button" id="pause">Pause</button></span></div>
+<div class="now"><span id="now"></span></div>
 </div>
 <p id="say"></p>
+<button class="btn" type="button" id="again">&#8635; Watch again</button>
 </div>
 <ol class="story" id="story">
 <li><b>A new picture arrives</b><span>It learned from Kvasir-SEG only. This one comes from another dataset, hospital and camera.</span></li>
@@ -214,7 +213,7 @@ function morph(to, ms) {
 }
 $('rough').setAttribute('d', path(P[0]));
 const TIME = [4000, 4500, 3500, 6600, 4200, 5000, 5000];
-let at = 0, timers = [], playing = true;
+let at = 0, timers = [], playing = false;
 function show(n) {
   timers.forEach(clearTimeout); timers = []; at = n;
   story.forEach((li, i) => li.classList.toggle('on', i === n));
@@ -233,12 +232,14 @@ function show(n) {
     timers.push(setTimeout(() => { $('chiptext').textContent = 'Look 2 of 3'; morph(P[1], 1400); }, 2000));
     timers.push(setTimeout(() => { $('chiptext').textContent = 'Look 3 of 3'; morph(P[2], 1400); }, 4200));
   } else if (n >= 4) morph(P[2], 1);
-  if (playing) timers.push(setTimeout(() => show((n + 1) % story.length), TIME[n]));
+  if (playing && n < story.length - 1) timers.push(setTimeout(() => show(n + 1), TIME[n]));
+  else if (playing) timers.push(setTimeout(() => { playing = false; }, 2600));
 }
-story.forEach((li, i) => li.onclick = () => show(i));
-$('again').onclick = () => { playing = true; $('pause').textContent = 'Pause'; show(0); };
-$('pause').onclick = () => { playing = !playing; $('pause').textContent = playing ? 'Pause' : 'Play'; show(at); };
+function play(from) { playing = true; show(from); }
+story.forEach((li, i) => li.onclick = () => play(i));
+$('again').onclick = () => play(0);
 show(0);
+new IntersectionObserver((es, seen) => es.forEach(e => { if (e.isIntersecting) { seen.disconnect(); if (!playing) play(0); } }), {threshold: .25}).observe($('demo'));
 })();
 for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
   for (const x of document.querySelectorAll('.tabs button')) x.classList.toggle('on', x === b);
