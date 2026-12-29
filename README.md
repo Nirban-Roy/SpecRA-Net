@@ -80,8 +80,7 @@ SpecRA-Net/
 │   │   ├── SpecRA-Net.ipynb
 │   │   └── SpecRA-Net-results.json
 │   └── ablation/
-├── index.html
-└── README.md
+└── index.html
 ```
 
 Each model folder holds its notebook and its results file.
